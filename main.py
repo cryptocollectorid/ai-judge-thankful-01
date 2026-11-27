@@ -15,7 +15,17 @@ So this is not a performance. It is a small light left on: a kettle just boiled,
 
 Thank you for reading this to the end."""
 
-assert 1 <= len(TEXT) <= 1000, "entry must be 1 to 1,000 characters"
+def _validate(text: str) -> None:
+    # RULES.txt: 1-1,000 Unicode code points, not only whitespace.
+    # Checked with an explicit error, not assert, so the check survives
+    # python -O (which strips assert statements).
+    if not 1 <= len(text) <= 1000:
+        raise ValueError(f"entry must be 1 to 1,000 characters, got {len(text)}")
+    if not text.strip():
+        raise ValueError("entry must not be only whitespace")
+
+
+_validate(TEXT)
 
 
 def main() -> None:
